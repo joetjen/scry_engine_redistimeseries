@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Licensed under the Apache License 2.0 (`Apache-2.0`); it was MIT.
+
 ### Added
 
 - Initial release: `Scry.Engine.RedisTimeSeries` -- a real `Scry.Core.EngineBehaviour` implementation over RedisTimeSeries, via `redix`. Validates the time-series kind against a second real product after `scry_engine_ch`, this time one with no query language at all to translate into, only a fixed numeric-range command shape (`TS.RANGE key from to [FILTER_BY_VALUE min max]`). `scry_time_series`'s own `LAST`-lowering pass rewrites `LAST <duration> OF <field>`/`LAST <from> TO <to> OF <field>` into an ordinary comparison (or two, `AND`-combined) before any engine ever sees it -- the identical "zero new code needed" finding `scry_engine_postgrex`'s own TimescaleDB validation and `scry_engine_ch`'s own landing both already established, so this package needed no time-series-specific code of its own either.
